@@ -117,27 +117,22 @@ export default function Appointment() {
         </div>
 
         {/* Doctor portrait */}
-        <div data-img="right" className="relative mx-auto w-full max-w-[400px]">
-          <div aria-hidden className="anim-spin-slow absolute -inset-4 rounded-full border-2 border-dashed border-green/50" />
-          <div aria-hidden className="absolute -inset-9 rounded-full border border-cyan/25" />
-          <span aria-hidden className="anim-float absolute -left-2 top-6 z-10 h-6 w-6 rounded-full bg-cyan" />
-          <span aria-hidden className="anim-float absolute right-2 top-0 z-10 h-4 w-4 rounded-full bg-pink [animation-delay:-1.5s]" />
-          <span aria-hidden className="anim-float absolute -right-3 bottom-24 z-10 h-5 w-5 rounded-full bg-orange [animation-delay:-3s]" />
-          <div className="relative aspect-square overflow-hidden rounded-full border-[8px] border-white bg-white shadow-card">
-            <Image
-              src="/images/dr-ghazia-bushra.jpg"
-              alt={`${site.doctorName}, ${site.title}`}
-              fill
-              sizes="(min-width: 1024px) 400px, 85vw"
-              quality={95}
-              className="scale-[1.02] object-cover object-[center_30%]"
-            />
-          </div>
-          <div className="absolute -bottom-6 left-1/2 w-max -translate-x-1/2 rounded-[4px] bg-white px-6 py-3 text-center shadow-card">
-            <p className="text-[16px] font-bold text-navy">{site.doctorName}</p>
-            <p className="text-[12px] text-green">Gynaecologist &amp; Obstetrician</p>
-          </div>
-        </div>
+        <figure data-img="right" className="mx-auto w-full max-w-[460px]">
+          {/* Full HD photo, shown as-is: no crop, border or frame */}
+          <Image
+            src="/images/dr-ghazia-bushra-portrait.jpg"
+            alt={`${site.doctorName}, ${site.title}`}
+            width={960}
+            height={960}
+            sizes="(min-width: 1024px) 460px, 92vw"
+            quality={95}
+            className="h-auto w-full"
+          />
+          <figcaption className="mt-4 text-center">
+            <span className="block text-[17px] font-bold text-navy">{site.doctorName}</span>
+            <span className="block text-[13px] text-green">Gynaecologist &amp; Obstetrician</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
