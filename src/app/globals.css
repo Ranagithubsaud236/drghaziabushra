@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 80px;
+  }
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-white font-sans text-[15px] text-body antialiased;
+  }
+  ::selection {
+    @apply bg-green text-white;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-green ring-offset-2;
+  }
+}
+
+@layer components {
+  /* Two-tone section heading: dark text with a green highlight span */
+  .h2 {
+    @apply text-[28px] font-bold leading-[1.3] text-navy sm:text-[34px];
+  }
+  .hl {
+    @apply text-green;
+  }
+  .p {
+    @apply text-[15px] leading-[1.85] text-body;
+  }
+  .btn-green {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-[3px] bg-green px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.04em] text-white transition-[background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-green-dark hover:shadow-card;
+  }
+  .input {
+    @apply w-full rounded-[3px] border border-edge bg-white px-4 py-3.5 text-[14px] text-navy placeholder:text-body/70 transition-colors focus:border-green focus:outline-none focus:ring-0;
+  }
+}
+
+/*
+ * Animated elements start hidden only when JS is running (html.js is set
+ * by an inline script before paint). GSAP then reveals them.
+ */
+html.js [data-hero],
+html.js [data-hero-title],
+html.js [data-split],
+html.js [data-reveal],
+html.js [data-img],
+html.js [data-stagger] > * {
+  visibility: hidden;
+}
+
+.split-line {
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-hero],
+  html.js [data-hero-title],
+  html.js [data-split],
+  html.js [data-reveal],
+  html.js [data-img],
+  html.js [data-stagger] > * {
+    visibility: visible;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Ambient & hover animations ---------- */
+@keyframes wave-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes wave-y { 0%, 100% { transform: translateY(7%); } 50% { transform: translateY(-9%); } }
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes spin-cw { to { transform: rotate(360deg); } }
+@keyframes spin-ccw { to { transform: rotate(-360deg); } }
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.18); } 28% { transform: scale(1); } 42% { transform: scale(1.12); } 70% { transform: scale(1); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+
+.anim-wave-x { animation: wave-x var(--wave-speed, 5s) linear infinite; }
+.anim-wave-y { animation: wave-y var(--bob-speed, 4s) ease-in-out infinite; }
+.anim-float { animation: float-y var(--float-speed, 5s) ease-in-out infinite; }
+.anim-spin-slow { animation: spin-cw 40s linear infinite; }
+.anim-spin-rev { animation: spin-ccw 60s linear infinite; }
+.anim-heartbeat { animation: heartbeat 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.group:hover .hover-wiggle { animation: wiggle 0.6s ease-in-out; }
+
+@layer components {
+/* Light sweep on hover (buttons & cards) */
+.btn-green,
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-green::after,
+.shine::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: -80%;
+  width: 50%;
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-green:hover::after,
+.shine:hover::after {
+  left: 140%;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-wave-x, .anim-wave-y, .anim-float, .anim-spin-slow, .anim-spin-rev, .anim-heartbeat { animation: none !important; }
+}
