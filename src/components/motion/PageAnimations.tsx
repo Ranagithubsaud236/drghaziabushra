@@ -105,15 +105,22 @@ export default function PageAnimations() {
         });
 
         gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((group) => {
+          const items = Array.from(group.children) as HTMLElement[];
           gsap.fromTo(
-            group.children,
-            { autoAlpha: 0, y: 36 },
+            items,
+            { autoAlpha: 0, y: 50, scale: 0.97 },
             {
               autoAlpha: 1,
               y: 0,
+              scale: 1,
               duration: 1.2,
-              stagger: 0.09,
+              stagger: 0.12,
+              ease: "expo.out",
+              clearProps: "transform,scale",
               scrollTrigger: { trigger: group, start: "top 85%", once: true },
+              // Pause CSS hover transitions so they don't fight GSAP while it animates.
+              onStart: () => items.forEach((el) => (el.style.transition = "none")),
+              onComplete: () => items.forEach((el) => (el.style.transition = "")),
             },
           );
         });

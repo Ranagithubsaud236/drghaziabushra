@@ -56,6 +56,7 @@ html.js [data-hero-title],
 html.js [data-split],
 html.js [data-reveal],
 html.js [data-img],
+html.js [data-svc],
 html.js [data-stagger] > * {
   visibility: hidden;
 }
@@ -71,6 +72,7 @@ html.js [data-stagger] > * {
   html.js [data-split],
   html.js [data-reveal],
   html.js [data-img],
+  html.js [data-svc],
   html.js [data-stagger] > * {
     visibility: visible;
   }
